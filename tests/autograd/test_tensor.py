@@ -105,6 +105,16 @@ def test_transpose_property() -> None:
     assert transposed.requires_grad is False
 
 
+def test_transpose_preserves_explicit_dtype() -> None:
+    tensor = tensor_module.Tensor(
+        np.array([[1.123456789]], dtype=np.float64),
+        dtype=np.float64,
+    )
+
+    assert tensor.T.data.dtype == np.dtype(np.float64)
+    np.testing.assert_array_equal(tensor.T.data, tensor.data.T)
+
+
 def test_transpose_does_not_claim_gradient_tracking() -> None:
     tensor = tensor_module.Tensor([[1.0, 2.0]], requires_grad=True)
 
@@ -125,13 +135,18 @@ def test_numpy_returns_array() -> None:
 
 
 def test_detach_clears_gradient_tracking() -> None:
-    tensor = tensor_module.Tensor([1.0, 2.0], requires_grad=True)
+    tensor = tensor_module.Tensor(
+        np.array([1.123456789, 2.0], dtype=np.float64),
+        requires_grad=True,
+        dtype=np.float64,
+    )
     detached = tensor.detach()
 
     assert detached is not tensor
     assert detached.requires_grad is False
     assert detached.creator is None
     assert not np.shares_memory(detached.data, tensor.data)
+    assert detached.data.dtype == np.dtype(np.float64)
     np.testing.assert_array_equal(detached.data, tensor.data)
 
 

@@ -55,7 +55,7 @@ class Tensor:
     @property
     def T(self) -> Tensor:
         """Return a transposed Tensor without gradient tracking."""
-        return Tensor(self.data.T)
+        return Tensor(self.data.T, dtype=self.data.dtype)
 
     def item(self) -> object:
         """Return the scalar value stored in a single-element Tensor."""
@@ -67,7 +67,7 @@ class Tensor:
 
     def detach(self) -> Tensor:
         """Return a copied Tensor without gradient tracking."""
-        return Tensor(self.data)
+        return Tensor(self.data, dtype=self.data.dtype)
 
     def requires_grad_(self, requires_grad: bool = True) -> Tensor:
         """Set gradient tracking and return this Tensor."""

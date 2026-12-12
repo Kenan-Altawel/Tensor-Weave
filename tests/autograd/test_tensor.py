@@ -82,6 +82,17 @@ def test_tensor_initializes_leaf_metadata() -> None:
     assert tensor.is_leaf is False
 
 
+def test_grad_accepts_only_tensor_or_none() -> None:
+    tensor = tensor_module.Tensor([1.0], requires_grad=True)
+    gradient = tensor_module.Tensor([2.0])
+
+    tensor.grad = gradient
+    assert tensor.grad is gradient
+
+    with np.testing.assert_raises(TypeError):
+        tensor.grad = np.array([3.0])
+
+
 def test_tensor_rejects_grad_for_non_float_data() -> None:
     with np.testing.assert_raises(ValueError):
         tensor_module.Tensor([1], requires_grad=True)

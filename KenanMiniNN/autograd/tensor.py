@@ -24,9 +24,20 @@ class Tensor:
                 "requires_grad=True is only supported for floating-point data"
             )
 
-        self.grad: Tensor | np.ndarray | None = None
+        self.grad = None
         self.creator: object | None = None
         self.requires_grad = requires_grad
+
+    @property
+    def grad(self) -> Tensor | None:
+        """Return the accumulated gradient Tensor, if one is set."""
+        return self._grad
+
+    @grad.setter
+    def grad(self, value: Tensor | None) -> None:
+        if value is not None and not isinstance(value, Tensor):
+            raise TypeError("grad must be a Tensor or None")
+        self._grad = value
 
     @property
     def grad_fn(self) -> object | None:
@@ -68,6 +79,22 @@ class Tensor:
     def detach(self) -> Tensor:
         """Return a copied Tensor without gradient tracking."""
         return Tensor(self.data, dtype=self.data.dtype)
+
+    def backward(
+        self,
+        gradient: Tensor | None = None,
+        retain_graph: bool = False,
+        create_graph: bool = False,
+    ) -> None:
+        """Compute gradients from this Tensor and accumulate them on leaves."""
+        from KenanMiniNN.autograd.engine import backward
+
+        backward(
+            self,
+            gradient=gradient,
+            retain_graph=retain_graph,
+            create_graph=create_graph,
+        )
 
     def requires_grad_(self, requires_grad: bool = True) -> Tensor:
         """Set gradient tracking and return this Tensor."""

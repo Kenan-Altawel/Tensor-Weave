@@ -22,5 +22,6 @@ Step 03 currently exposes the following Tensor foundation APIs:
 | Addition Function | `KenanMiniNN.ops.Add` | `KenanMiniNN/ops/arithmetic.py` |
 | Multiplication Function | `KenanMiniNN.ops.Mul` | `KenanMiniNN/ops/arithmetic.py` |
 
-Tensor operator overloads and differentiable transpose behavior are not
-implemented yet.
+Tensor arithmetic operator overloads and broadcasting are implemented.
+Differentiable transpose behavior remains covered by later shape and
+autograd operations.

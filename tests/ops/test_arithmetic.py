@@ -139,3 +139,67 @@ def test_ops_package_exports_add_and_mul() -> None:
 
     assert ops.Add is arithmetic_module.Add
     assert ops.Mul is arithmetic_module.Mul
+
+
+def test_tensor_arithmetic_operators() -> None:
+    left = Tensor([2.0, 3.0], requires_grad=True)
+    right = Tensor([4.0, 5.0], requires_grad=True)
+
+    result = left + right
+    np.testing.assert_array_equal(result.data, [6.0, 8.0])
+    assert isinstance(result, Tensor)
+
+    result = left - right
+    np.testing.assert_array_equal(result.data, [-2.0, -2.0])
+
+    result = left * right
+    np.testing.assert_array_equal(result.data, [8.0, 15.0])
+
+    result = left ** 2
+    np.testing.assert_array_equal(result.data, [4.0, 9.0])
+
+    result = -left
+    np.testing.assert_array_equal(result.data, [-2.0, -3.0])
+
+
+def test_tensor_reverse_and_division_operators() -> None:
+    value = Tensor([2.0, 4.0], requires_grad=True)
+
+    np.testing.assert_array_equal((value + 3).data, [5.0, 7.0])
+    np.testing.assert_array_equal((2 - value).data, [0.0, -2.0])
+    np.testing.assert_array_equal((np.float64(2) * value).data, [4.0, 8.0])
+    np.testing.assert_array_equal((2 / value).data, [1.0, 0.5])
+
+
+def test_tensor_power_and_matmul_backward() -> None:
+    value = Tensor([2.0, 3.0], requires_grad=True)
+    power = value ** 2
+    power.backward(Tensor([1.0, 1.0]))
+    np.testing.assert_array_equal(value.grad.data, [4.0, 6.0])
+
+    value.grad = None
+    left = Tensor([[1.0, 2.0]], requires_grad=True)
+    right = Tensor([[3.0], [4.0]], requires_grad=True)
+    product = left @ right
+    product.backward()
+
+    np.testing.assert_array_equal(left.grad.data, [[3.0, 4.0]])
+    np.testing.assert_array_equal(right.grad.data, [[1.0], [2.0]])
+
+
+def test_tensor_exponent_backward() -> None:
+    base = Tensor([2.0, 3.0], requires_grad=True)
+    exponent = Tensor([2.0, 3.0], requires_grad=True)
+
+    result = base ** exponent
+    result.backward(Tensor([1.0, 1.0]))
+
+    assert base.grad is not None
+    assert exponent.grad is not None
+    np.testing.assert_array_equal(base.grad.data, [4.0, 27.0])
+    np.testing.assert_allclose(
+        exponent.grad.data,
+        [4.0 * np.log(2), 27.0 * np.log(3)],
+        rtol=1e-6,
+        atol=1e-6,
+    )

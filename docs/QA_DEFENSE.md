@@ -1,1 +1,0 @@
-# QA and Oral Defense

@@ -22,5 +22,44 @@ Step 03 currently exposes the following Tensor foundation APIs:
 | Addition Function | `KenanMiniNN.ops.Add` | `KenanMiniNN/ops/arithmetic.py` |
 | Multiplication Function | `KenanMiniNN.ops.Mul` | `KenanMiniNN/ops/arithmetic.py` |
 
-Tensor operator overloads and differentiable transpose behavior are not
-implemented yet.
+Tensor arithmetic operator overloads and broadcasting are implemented.
+Differentiable shape operations are implemented. `no_grad`, `enable_grad`,
+and grad-mode contexts control graph recording; `create_graph=True` supports
+higher-order gradients.
+
+## Neural-network modules
+
+| PyTorch-style name | KenanMiniNN name | Implementation |
+|---|---|---|
+| `torch.nn.Parameter` | `KenanMiniNN.Parameter` | `KenanMiniNN/nn/parameter.py` |
+| `torch.nn.Module` | `KenanMiniNN.Module` | `KenanMiniNN/nn/module.py` |
+| `Module.parameters()` | `Module.parameters()` | Registered parameters, with shared weights yielded once |
+| `Module.named_parameters()` | `Module.named_parameters()` | Parameter names for the module tree |
+| `Module.children()` | `Module.children()` | Direct child modules |
+| `Module.modules()` | `Module.modules()` | Module tree traversal |
+| `Module.train/eval` | `Module.train/eval` | Recursive training-state update |
+| `Module.state_dict/load_state_dict` | `Module.state_dict/load_state_dict` | Basic parameter and buffer copying |
+
+### Module containers
+
+| PyTorch-style name | KenanMiniNN name | Implementation |
+|---|---|---|
+| `torch.nn.ModuleList` | `KenanMiniNN.ModuleList` | `KenanMiniNN/nn/modules/container.py` |
+| `torch.nn.Sequential` | `KenanMiniNN.Sequential` | `KenanMiniNN/nn/modules/container.py` |
+
+### Linear and activation modules
+
+| PyTorch-style name | KenanMiniNN name | Implementation |
+|---|---|---|
+| `torch.nn.Linear` | `KenanMiniNN.Linear` | `KenanMiniNN/nn/modules/linear.py` |
+| `torch.nn.ReLU` | `KenanMiniNN.ReLU` | `KenanMiniNN/nn/modules/activation.py` |
+| `torch.nn.Sigmoid` | `KenanMiniNN.Sigmoid` | `KenanMiniNN/nn/modules/activation.py` |
+| `torch.nn.Tanh` | `KenanMiniNN.Tanh` | `KenanMiniNN/nn/modules/activation.py` |
+| `torch.nn.Softmax` | `KenanMiniNN.Softmax` | `KenanMiniNN/nn/modules/activation.py` |
+
+### Loss functions
+
+| PyTorch-style name | KenanMiniNN name | Implementation |
+|---|---|---|
+| `torch.nn.MSELoss` | `KenanMiniNN.MSELoss` | `KenanMiniNN/nn/modules/loss.py` |
+| `torch.nn.CrossEntropyLoss` | `KenanMiniNN.CrossEntropyLoss` | `KenanMiniNN/nn/modules/loss.py` |

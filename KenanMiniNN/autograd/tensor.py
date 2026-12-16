@@ -281,6 +281,22 @@ class Tensor:
         from KenanMiniNN.ops.shape import Unsqueeze
         return Unsqueeze(axis)(self)
 
+    def relu(self) -> Tensor:
+        from KenanMiniNN.ops.activation import ReLU
+        return ReLU()(self)
+
+    def sigmoid(self) -> Tensor:
+        from KenanMiniNN.ops.activation import Sigmoid
+        return Sigmoid()(self)
+
+    def tanh(self) -> Tensor:
+        from KenanMiniNN.ops.activation import Tanh
+        return Tanh()(self)
+
+    def softmax(self, dim: int = -1) -> Tensor:
+        from KenanMiniNN.ops.activation import Softmax
+        return Softmax(dim=dim)(self)
+
     def __repr__(self) -> str:
         """Return a readable representation of this Tensor."""
         return f"Tensor(data={self.data!r}, requires_grad={self.requires_grad})"

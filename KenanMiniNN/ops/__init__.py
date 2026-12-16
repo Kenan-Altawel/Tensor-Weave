@@ -11,6 +11,8 @@ from KenanMiniNN.ops.shape import (
     Transpose,
     Unsqueeze,
 )
+from KenanMiniNN.ops.activation import ReLU, Sigmoid, Softmax, Tanh
+from KenanMiniNN.ops.loss import CrossEntropy, MSE
 
 __all__ = [
     "Abs",
@@ -39,4 +41,10 @@ __all__ = [
     "Transpose",
     "Unsqueeze",
     "Var",
+    "ReLU",
+    "Sigmoid",
+    "Softmax",
+    "Tanh",
+    "MSE",
+    "CrossEntropy",
 ]

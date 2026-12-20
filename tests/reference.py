@@ -69,3 +69,58 @@ def finite_difference_grad(
         it.iternext()
 
     return grad
+
+
+def conv2d_forward_reference(
+    input_array: np.ndarray,
+    weight: np.ndarray,
+    bias: np.ndarray | None = None,
+    stride: tuple[int, int] = (1, 1),
+    padding: tuple[int, int] = (0, 0),
+) -> np.ndarray:
+    """Slow reference implementation for Conv2d forward checks."""
+    batch, in_channels, height, width = input_array.shape
+    out_channels, weight_in_channels, kernel_height, kernel_width = weight.shape
+    if in_channels != weight_in_channels:
+        raise ValueError("input and weight channel counts do not match")
+
+    stride_height, stride_width = stride
+    pad_height, pad_width = padding
+    output_height = (
+        height + 2 * pad_height - kernel_height
+    ) // stride_height + 1
+    output_width = (
+        width + 2 * pad_width - kernel_width
+    ) // stride_width + 1
+
+    padded = np.pad(
+        input_array,
+        (
+            (0, 0),
+            (0, 0),
+            (pad_height, pad_height),
+            (pad_width, pad_width),
+        ),
+    )
+    output = np.zeros(
+        (batch, out_channels, output_height, output_width),
+        dtype=np.result_type(input_array.dtype, weight.dtype),
+    )
+    for n in range(batch):
+        for out_channel in range(out_channels):
+            for out_row in range(output_height):
+                row = out_row * stride_height
+                for out_column in range(output_width):
+                    column = out_column * stride_width
+                    patch = padded[
+                        n,
+                        :,
+                        row:row + kernel_height,
+                        column:column + kernel_width,
+                    ]
+                    output[n, out_channel, out_row, out_column] = np.sum(
+                        patch * weight[out_channel]
+                    )
+            if bias is not None:
+                output[n, out_channel] += bias[out_channel]
+    return output

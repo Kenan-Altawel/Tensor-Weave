@@ -15,6 +15,18 @@ from KenanMiniNN.nn import (
     MSELoss,
     CrossEntropyLoss,
 )
+from KenanMiniNN.optim import Optimizer, SGD
+from KenanMiniNN.nn import Conv2d
+from KenanMiniNN.nn import AvgPool2d, Flatten, MaxPool2d
+from KenanMiniNN.nn import BatchNorm2d, Dropout
+from KenanMiniNN.utils.data import (
+    DataLoader,
+    Dataset,
+    RandomSampler,
+    Sampler,
+    SequentialSampler,
+    TensorDataset,
+)
 
 __all__ = [
     "Tensor",
@@ -36,4 +48,18 @@ __all__ = [
     "Tanh",
     "MSELoss",
     "CrossEntropyLoss",
+    "Optimizer",
+    "SGD",
+    "Dataset",
+    "TensorDataset",
+    "Sampler",
+    "SequentialSampler",
+    "RandomSampler",
+    "DataLoader",
+    "Conv2d",
+    "MaxPool2d",
+    "AvgPool2d",
+    "Flatten",
+    "BatchNorm2d",
+    "Dropout",
 ]

@@ -13,6 +13,9 @@ from KenanMiniNN.ops.shape import (
 )
 from KenanMiniNN.ops.activation import ReLU, Sigmoid, Softmax, Tanh
 from KenanMiniNN.ops.loss import CrossEntropy, MSE
+from KenanMiniNN.ops.conv import Conv2d, conv2d, conv2d_forward_reference
+from KenanMiniNN.ops.pooling import AvgPool2d, MaxPool2d
+from KenanMiniNN.ops.regularization import Dropout as DropoutOp
 
 __all__ = [
     "Abs",
@@ -47,4 +50,10 @@ __all__ = [
     "Tanh",
     "MSE",
     "CrossEntropy",
+    "Conv2d",
+    "conv2d",
+    "conv2d_forward_reference",
+    "MaxPool2d",
+    "AvgPool2d",
+    "DropoutOp",
 ]
